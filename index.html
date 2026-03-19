@@ -1,0 +1,1552 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI in TA: Daily Digest — March 18, 2026 | CPG Edition</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --color-primary-dark: #1B2332;
+            --color-primary-mid: #2D4059;
+            --color-primary-light: #3E5067;
+            --color-accent-warm: #C4703F;
+            --color-accent-warm-hover: #B3613A;
+            --color-accent-cool: #2A9D8F;
+            --color-accent-signal: #D64045;
+            --color-bg: #FAFAF7;
+            --color-surface: #F2F0EB;
+            --color-surface-alt: #E8E5DE;
+            --color-border: #D6D2CA;
+            --color-text-primary: #1D1D1F;
+            --color-text-secondary: #6B6B6F;
+            --color-text-tertiary: #9A9A9E;
+            --font-serif: 'DM Serif Display', Georgia, serif;
+            --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            --font-mono: 'JetBrains Mono', 'SF Mono', 'Consolas', monospace;
+            --space-xs: 4px;
+            --space-sm: 8px;
+            --space-md: 16px;
+            --space-lg: 24px;
+            --space-xl: 32px;
+            --space-2xl: 48px;
+            --space-3xl: 64px;
+            --radius-sm: 4px;
+            --radius-md: 8px;
+            --radius-lg: 10px;
+            --radius-xl: 12px;
+            --shadow-card: 0 1px 3px rgba(27, 35, 50, 0.04);
+            --shadow-card-hover: 0 4px 20px rgba(27, 35, 50, 0.08);
+            --shadow-accent-hover: 0 2px 12px rgba(196, 112, 63, 0.12);
+            --transition-fast: 0.15s ease;
+            --transition-base: 0.2s ease;
+            --transition-slow: 0.3s ease;
+            --gradient-masthead: linear-gradient(135deg, #1B2332 0%, #2D4059 60%, #3E5067 100%);
+            --gradient-accent: linear-gradient(90deg, #C4703F 0%, #D4894F 50%, #2A9D8F 100%);
+            --gradient-surface: linear-gradient(180deg, #FAFAF7 0%, #F2F0EB 100%);
+        }
+
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: var(--font-sans);
+            background-color: #E8E5DE;
+            color: var(--color-text-primary);
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        .newsletter {
+            max-width: 680px;
+            margin: 0 auto;
+            background-color: var(--color-bg);
+            min-height: 100vh;
+        }
+
+        @media (min-width: 720px) {
+            .newsletter {
+                margin: 24px auto;
+                border-radius: var(--radius-xl);
+                box-shadow: 0 8px 40px rgba(27, 35, 50, 0.1);
+                min-height: auto;
+            }
+        }
+
+        .newsletter-body {
+            padding: 0 20px;
+        }
+
+        @media (min-width: 480px) {
+            .newsletter-body { padding: 0 32px; }
+        }
+
+        /* ====== MASTHEAD ====== */
+        .masthead {
+            background: var(--gradient-masthead);
+            padding: 28px 20px 24px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        @media (min-width: 480px) {
+            .masthead { padding: 32px 32px 28px; }
+        }
+
+        @media (min-width: 720px) {
+            .masthead { border-radius: var(--radius-xl) var(--radius-xl) 0 0; }
+        }
+
+        .masthead::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background-image:
+                linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+            background-size: 40px 40px;
+            pointer-events: none;
+        }
+
+        .masthead-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .masthead-brand {
+            font-family: var(--font-sans);
+            font-size: 0.6875rem;
+            font-weight: 600;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--color-accent-warm);
+        }
+
+        .masthead-meta {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .masthead-date {
+            font-family: var(--font-mono);
+            font-size: 0.6875rem;
+            color: rgba(250, 250, 247, 0.45);
+            letter-spacing: 0.04em;
+        }
+
+        .masthead-vol {
+            font-family: var(--font-mono);
+            font-size: 0.6rem;
+            color: rgba(250, 250, 247, 0.3);
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            border: 1px solid rgba(250, 250, 247, 0.15);
+            padding: 2px 8px;
+            border-radius: var(--radius-sm);
+        }
+
+        .masthead-content { position: relative; z-index: 1; }
+
+        .masthead-title {
+            font-family: var(--font-serif);
+            font-size: 1.75rem;
+            color: #FAFAF7;
+            line-height: 1.1;
+            margin-bottom: 6px;
+        }
+
+        @media (min-width: 480px) {
+            .masthead-title { font-size: 2.125rem; }
+        }
+
+        .masthead-subtitle {
+            font-family: var(--font-sans);
+            font-size: 0.875rem;
+            color: rgba(250, 250, 247, 0.55);
+            font-weight: 400;
+            line-height: 1.4;
+        }
+
+        .masthead-accent {
+            height: 3px;
+            background: var(--gradient-accent);
+            margin-top: 24px;
+            border-radius: 2px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* ====== EDITION BAR ====== */
+        .edition-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 14px 0;
+            margin-bottom: var(--space-xl);
+            border-bottom: 1px solid var(--color-border);
+        }
+
+        .edition-bar-left {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .edition-tag {
+            font-family: var(--font-sans);
+            font-size: 0.6875rem;
+            font-weight: 600;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            padding: 3px 10px;
+            border-radius: var(--radius-sm);
+            border: 1px solid;
+        }
+
+        .edition-tag--cpg {
+            background: rgba(42, 157, 143, 0.08);
+            border-color: rgba(42, 157, 143, 0.2);
+            color: var(--color-accent-cool);
+        }
+
+        .edition-tag--read {
+            background: var(--color-surface);
+            border-color: var(--color-border);
+            color: var(--color-text-secondary);
+        }
+
+        /* ====== SECTION STRUCTURE ====== */
+        .section {
+            margin-bottom: var(--space-2xl);
+        }
+
+        .section-header {
+            margin-bottom: var(--space-lg);
+        }
+
+        .section-eyebrow {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: var(--space-sm);
+        }
+
+        .section-eyebrow-icon {
+            font-size: 0.9375rem;
+            line-height: 1;
+        }
+
+        .section-eyebrow-text {
+            font-family: var(--font-sans);
+            font-size: 0.6875rem;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--color-accent-warm);
+            white-space: nowrap;
+        }
+
+        .section-eyebrow-line {
+            flex: 1;
+            height: 1px;
+            background: var(--color-border);
+        }
+
+        .section-title {
+            font-family: var(--font-serif);
+            font-size: 1.375rem;
+            line-height: 1.25;
+            letter-spacing: -0.015em;
+            color: var(--color-text-primary);
+        }
+
+        @media (min-width: 480px) {
+            .section-title { font-size: 1.5rem; }
+        }
+
+        .section-subtitle {
+            font-family: var(--font-sans);
+            font-size: 0.875rem;
+            color: var(--color-text-secondary);
+            margin-top: 4px;
+            line-height: 1.4;
+        }
+
+        .section-divider {
+            height: 1px;
+            background: linear-gradient(to right, transparent, var(--color-border) 20%, var(--color-border) 80%, transparent);
+            border: none;
+            margin: var(--space-2xl) 0;
+        }
+
+        /* ====== THE SIGNAL ====== */
+        .signal-text {
+            font-family: var(--font-sans);
+            font-size: 1rem;
+            line-height: 1.7;
+            color: var(--color-text-primary);
+        }
+
+        .signal-text p { margin-bottom: var(--space-md); }
+        .signal-text p:last-child { margin-bottom: 0; }
+
+        .signal-text strong {
+            font-weight: 600;
+            color: var(--color-primary-dark);
+        }
+
+        .signal-text em {
+            font-style: italic;
+            color: var(--color-accent-warm);
+        }
+
+        .signal-highlight {
+            display: inline;
+            background: linear-gradient(transparent 60%, rgba(196, 112, 63, 0.12) 60%);
+            padding-bottom: 2px;
+        }
+
+        /* ====== TOC ====== */
+        .toc {
+            background: var(--color-surface);
+            border-radius: var(--radius-md);
+            padding: 18px 20px;
+            margin-top: var(--space-lg);
+        }
+
+        .toc-label {
+            font-family: var(--font-sans);
+            font-size: 0.6875rem;
+            font-weight: 600;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: var(--color-accent-warm);
+            margin-bottom: 8px;
+        }
+
+        .toc-items {
+            font-family: var(--font-sans);
+            font-size: 0.8125rem;
+            color: var(--color-text-secondary);
+            line-height: 1.6;
+        }
+
+        /* ====== NEWS CARDS ====== */
+        .news-card {
+            background: #FFFFFF;
+            border: 1px solid var(--color-surface-alt);
+            border-radius: var(--radius-md);
+            padding: 20px;
+            margin-bottom: var(--space-md);
+            transition: border-color var(--transition-base), box-shadow var(--transition-base), transform var(--transition-base);
+        }
+
+        @media (min-width: 480px) {
+            .news-card { padding: 24px; }
+        }
+
+        .news-card:hover {
+            border-color: var(--color-accent-warm);
+            box-shadow: var(--shadow-accent-hover);
+            transform: translateY(-2px);
+        }
+
+        .news-card-meta {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 10px;
+            flex-wrap: wrap;
+        }
+
+        .tag {
+            display: inline-flex;
+            align-items: center;
+            font-family: var(--font-sans);
+            font-size: 0.625rem;
+            font-weight: 600;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            padding: 3px 8px;
+            border-radius: var(--radius-sm);
+            border: 1px solid;
+        }
+
+        .tag--source {
+            background: var(--color-surface);
+            border-color: var(--color-border);
+            color: var(--color-text-secondary);
+        }
+
+        .tag--category {
+            background: rgba(42, 157, 143, 0.08);
+            border-color: rgba(42, 157, 143, 0.2);
+            color: var(--color-accent-cool);
+        }
+
+        .tag--new {
+            background: rgba(196, 112, 63, 0.08);
+            border-color: rgba(196, 112, 63, 0.2);
+            color: var(--color-accent-warm);
+        }
+
+        .tag--urgent {
+            background: rgba(214, 64, 69, 0.08);
+            border-color: rgba(214, 64, 69, 0.2);
+            color: var(--color-accent-signal);
+        }
+
+        .tag--date {
+            background: transparent;
+            border-color: transparent;
+            color: var(--color-text-tertiary);
+            padding: 3px 0;
+            font-family: var(--font-mono);
+            font-size: 0.625rem;
+            letter-spacing: 0.02em;
+        }
+
+        .news-card-headline {
+            font-family: var(--font-sans);
+            font-size: 1.0625rem;
+            font-weight: 600;
+            line-height: 1.35;
+            color: var(--color-text-primary);
+            margin-bottom: 8px;
+        }
+
+        @media (min-width: 480px) {
+            .news-card-headline { font-size: 1.125rem; }
+        }
+
+        .news-card-summary {
+            font-family: var(--font-sans);
+            font-size: 0.9375rem;
+            line-height: 1.6;
+            color: var(--color-text-secondary);
+            margin-bottom: 14px;
+        }
+
+        .news-card-insight {
+            font-family: var(--font-sans);
+            font-size: 0.8125rem;
+            font-weight: 500;
+            color: var(--color-primary-mid);
+            padding-left: 14px;
+            border-left: 2px solid var(--color-accent-warm);
+            line-height: 1.55;
+        }
+
+        .news-card-insight strong {
+            color: var(--color-accent-warm);
+            font-weight: 600;
+        }
+
+        /* ====== ALERT CARDS ====== */
+        .alert-card {
+            background: linear-gradient(135deg, #FFF5F5 0%, #FFF0F0 100%);
+            border: 1px solid #F0D0D0;
+            border-left: 4px solid var(--color-accent-signal);
+            border-radius: 0 var(--radius-md) var(--radius-md) 0;
+            padding: 20px;
+            margin-bottom: var(--space-md);
+        }
+
+        @media (min-width: 480px) {
+            .alert-card { padding: 20px 24px; }
+        }
+
+        .alert-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        .alert-icon {
+            width: 22px;
+            height: 22px;
+            background: var(--color-accent-signal);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #FFFFFF;
+            font-size: 0.6875rem;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        .alert-title {
+            font-family: var(--font-sans);
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--color-accent-signal);
+        }
+
+        .alert-body {
+            font-family: var(--font-sans);
+            font-size: 0.9375rem;
+            line-height: 1.6;
+            color: #4A2828;
+        }
+
+        .alert-body p { margin-bottom: 10px; }
+        .alert-body p:last-child { margin-bottom: 0; }
+
+        .alert-stat {
+            display: inline-flex;
+            align-items: baseline;
+            gap: 4px;
+            background: rgba(214, 64, 69, 0.08);
+            padding: 1px 8px;
+            border-radius: var(--radius-sm);
+            font-family: var(--font-mono);
+            font-size: 0.8125rem;
+            font-weight: 600;
+            color: var(--color-accent-signal);
+        }
+
+        .alert-action {
+            margin-top: 12px;
+            padding: 12px 16px;
+            background: rgba(214, 64, 69, 0.04);
+            border-radius: var(--radius-sm);
+            border: 1px solid rgba(214, 64, 69, 0.08);
+        }
+
+        .alert-action-label {
+            font-family: var(--font-sans);
+            font-size: 0.6875rem;
+            font-weight: 600;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: var(--color-accent-signal);
+            margin-bottom: 4px;
+        }
+
+        .alert-action-text {
+            font-family: var(--font-sans);
+            font-size: 0.8125rem;
+            line-height: 1.5;
+            color: #6B3030;
+        }
+
+        /* ====== STAT BLOCKS ====== */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        @media (min-width: 480px) {
+            .stats-grid { gap: 16px; }
+        }
+
+        .stats-grid--three {
+            grid-template-columns: 1fr 1fr 1fr;
+        }
+
+        @media (max-width: 479px) {
+            .stats-grid--three { grid-template-columns: 1fr 1fr; }
+            .stats-grid--three .stat-block:last-child { grid-column: 1 / -1; }
+        }
+
+        .stat-block {
+            background: var(--color-primary-dark);
+            border-radius: var(--radius-lg);
+            padding: 24px 16px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stat-block::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 3px;
+            background: var(--gradient-accent);
+        }
+
+        .stat-number {
+            font-family: var(--font-serif);
+            font-size: 2rem;
+            color: #FAFAF7;
+            margin-bottom: 6px;
+            line-height: 1;
+        }
+
+        @media (min-width: 480px) {
+            .stat-number { font-size: 2.5rem; }
+        }
+
+        .stat-label {
+            font-family: var(--font-sans);
+            font-size: 0.6875rem;
+            color: var(--color-text-tertiary);
+            font-weight: 500;
+            line-height: 1.35;
+        }
+
+        .stat-source {
+            font-family: var(--font-mono);
+            font-size: 0.5625rem;
+            color: rgba(250, 250, 247, 0.25);
+            margin-top: 8px;
+            letter-spacing: 0.03em;
+        }
+
+        /* Light stat variant */
+        .stat-block--light {
+            background: var(--color-surface);
+            border-left: 3px solid var(--color-accent-cool);
+            text-align: left;
+            padding: 20px;
+        }
+
+        .stat-block--light::before { display: none; }
+
+        .stat-block--light .stat-number {
+            color: var(--color-primary-dark);
+            font-size: 1.75rem;
+        }
+
+        .stat-block--light .stat-label {
+            color: var(--color-text-secondary);
+        }
+
+        /* ====== AI IN PRACTICE ====== */
+        .practice-card {
+            background: #FFFFFF;
+            border: 1px solid var(--color-surface-alt);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+        }
+
+        .practice-card-header {
+            background: var(--color-surface);
+            padding: 20px 24px;
+            border-bottom: 1px solid var(--color-border);
+        }
+
+        .practice-card-type {
+            font-family: var(--font-mono);
+            font-size: 0.625rem;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--color-accent-cool);
+            margin-bottom: 6px;
+        }
+
+        .practice-card-title {
+            font-family: var(--font-serif);
+            font-size: 1.25rem;
+            color: var(--color-text-primary);
+            line-height: 1.3;
+        }
+
+        .practice-card-body {
+            padding: 24px;
+        }
+
+        .practice-card-body p {
+            font-family: var(--font-sans);
+            font-size: 0.9375rem;
+            line-height: 1.65;
+            color: var(--color-text-secondary);
+            margin-bottom: 14px;
+        }
+
+        .practice-card-body p:last-child { margin-bottom: 0; }
+
+        .practice-card-body strong {
+            font-weight: 600;
+            color: var(--color-text-primary);
+        }
+
+        .practice-mini-stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin: 20px 0;
+        }
+
+        @media (max-width: 479px) {
+            .practice-mini-stats { grid-template-columns: 1fr; }
+        }
+
+        .practice-mini-stat {
+            background: var(--color-surface);
+            border-radius: var(--radius-md);
+            padding: 16px;
+            border-left: 3px solid var(--color-accent-cool);
+        }
+
+        .practice-mini-stat-number {
+            font-family: var(--font-serif);
+            font-size: 1.5rem;
+            color: var(--color-primary-dark);
+            line-height: 1;
+            margin-bottom: 4px;
+        }
+
+        .practice-mini-stat-label {
+            font-family: var(--font-sans);
+            font-size: 0.75rem;
+            color: var(--color-text-secondary);
+        }
+
+        .practice-callout {
+            background: linear-gradient(135deg, var(--color-surface) 0%, var(--color-surface-alt) 100%);
+            border-radius: var(--radius-md);
+            padding: 18px 20px;
+            border-left: 3px solid var(--color-accent-cool);
+            margin-top: 16px;
+        }
+
+        .practice-callout-label {
+            font-family: var(--font-sans);
+            font-size: 0.6875rem;
+            font-weight: 600;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: var(--color-accent-cool);
+            margin-bottom: 6px;
+        }
+
+        .practice-callout-text {
+            font-family: var(--font-sans);
+            font-size: 0.875rem;
+            line-height: 1.55;
+            color: var(--color-text-primary);
+            font-style: italic;
+        }
+
+        /* ====== THE PROMPT ====== */
+        .prompt-section {
+            background: var(--color-primary-dark);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+        }
+
+        .prompt-header {
+            padding: 24px 24px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+        }
+
+        .prompt-label {
+            font-family: var(--font-sans);
+            font-size: 0.6875rem;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--color-accent-warm);
+        }
+
+        .prompt-copy-hint {
+            font-family: var(--font-mono);
+            font-size: 0.625rem;
+            color: rgba(250, 250, 247, 0.3);
+            letter-spacing: 0.03em;
+        }
+
+        .prompt-title {
+            font-family: var(--font-serif);
+            font-size: 1.25rem;
+            color: #FAFAF7;
+            padding: 10px 24px 20px;
+            line-height: 1.3;
+        }
+
+        .prompt-block {
+            margin: 0 16px 16px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.07);
+            border-radius: var(--radius-md);
+            padding: 20px;
+        }
+
+        .prompt-block-label {
+            font-family: var(--font-mono);
+            font-size: 0.625rem;
+            font-weight: 500;
+            color: var(--color-accent-cool);
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .prompt-block-label::before {
+            content: '>';
+            color: var(--color-accent-warm);
+        }
+
+        .prompt-text {
+            font-family: var(--font-mono);
+            font-size: 0.8125rem;
+            line-height: 1.75;
+            color: rgba(250, 250, 247, 0.8);
+            white-space: pre-wrap;
+        }
+
+        .prompt-text .highlight {
+            color: var(--color-accent-warm);
+            font-style: italic;
+        }
+
+        .prompt-tip {
+            margin: 0 16px 16px;
+            padding: 14px 18px;
+            background: rgba(42, 157, 143, 0.08);
+            border-radius: var(--radius-md);
+            border: 1px solid rgba(42, 157, 143, 0.12);
+        }
+
+        .prompt-tip-text {
+            font-family: var(--font-sans);
+            font-size: 0.8125rem;
+            color: rgba(250, 250, 247, 0.6);
+            line-height: 1.5;
+        }
+
+        .prompt-tip-text strong {
+            color: var(--color-accent-cool);
+            font-weight: 600;
+        }
+
+        /* ====== EVENTS ====== */
+        .event-card {
+            display: flex;
+            gap: 16px;
+            background: #FFFFFF;
+            border: 1px solid var(--color-surface-alt);
+            border-radius: var(--radius-md);
+            padding: 18px;
+            margin-bottom: 12px;
+            transition: border-color var(--transition-base);
+        }
+
+        .event-card:hover { border-color: var(--color-accent-warm); }
+
+        .event-date-block {
+            flex-shrink: 0;
+            width: 52px;
+            text-align: center;
+            padding: 8px 0;
+            background: var(--color-surface);
+            border-radius: 6px;
+            align-self: flex-start;
+        }
+
+        .event-date-month {
+            font-family: var(--font-sans);
+            font-size: 0.5625rem;
+            font-weight: 600;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--color-accent-warm);
+            margin-bottom: 1px;
+        }
+
+        .event-date-day {
+            font-family: var(--font-serif);
+            font-size: 1.375rem;
+            color: var(--color-primary-dark);
+            line-height: 1.1;
+        }
+
+        .event-details { flex: 1; }
+
+        .event-title {
+            font-family: var(--font-sans);
+            font-size: 0.9375rem;
+            font-weight: 600;
+            color: var(--color-text-primary);
+            margin-bottom: 3px;
+        }
+
+        .event-location {
+            font-family: var(--font-sans);
+            font-size: 0.8125rem;
+            color: var(--color-text-secondary);
+            margin-bottom: 6px;
+        }
+
+        .event-tags {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        .event-tag {
+            font-family: var(--font-sans);
+            font-size: 0.625rem;
+            font-weight: 500;
+            color: var(--color-accent-cool);
+            background: rgba(42, 157, 143, 0.08);
+            border: 1px solid rgba(42, 157, 143, 0.15);
+            padding: 2px 8px;
+            border-radius: var(--radius-sm);
+        }
+
+        .event-tag--live {
+            color: var(--color-accent-warm);
+            background: rgba(196, 112, 63, 0.08);
+            border-color: rgba(196, 112, 63, 0.15);
+        }
+
+        @media (max-width: 479px) {
+            .event-card { flex-direction: column; gap: 10px; }
+            .event-date-block {
+                width: auto;
+                display: flex;
+                align-items: center;
+                gap: 8px;
+                padding: 6px 12px;
+                align-self: flex-start;
+            }
+            .event-date-month { margin-bottom: 0; }
+        }
+
+        /* ====== THE CLOSER ====== */
+        .closer {
+            background: var(--color-surface);
+            border-radius: var(--radius-lg);
+            padding: 24px;
+            border-left: 3px solid var(--color-accent-warm);
+        }
+
+        .closer-label {
+            font-family: var(--font-sans);
+            font-size: 0.6875rem;
+            font-weight: 600;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: var(--color-accent-warm);
+            margin-bottom: 10px;
+        }
+
+        .closer-text {
+            font-family: var(--font-sans);
+            font-size: 0.9375rem;
+            line-height: 1.65;
+            color: var(--color-text-primary);
+        }
+
+        .closer-text p { margin-bottom: 10px; }
+        .closer-text p:last-child { margin-bottom: 0; }
+
+        .closer-text strong {
+            font-weight: 600;
+            color: var(--color-primary-dark);
+        }
+
+        /* ====== SOURCES ====== */
+        .sources {
+            padding: 20px 0;
+            border-top: 1px solid var(--color-border);
+            margin-top: var(--space-xl);
+        }
+
+        .sources-label {
+            font-family: var(--font-sans);
+            font-size: 0.6875rem;
+            font-weight: 600;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: var(--color-text-tertiary);
+            margin-bottom: 10px;
+        }
+
+        .sources-list {
+            font-family: var(--font-sans);
+            font-size: 0.75rem;
+            color: var(--color-text-tertiary);
+            line-height: 1.7;
+        }
+
+        .sources-list a {
+            color: var(--color-text-secondary);
+            text-decoration: none;
+            border-bottom: 1px solid var(--color-border);
+            transition: color var(--transition-base), border-color var(--transition-base);
+        }
+
+        .sources-list a:hover {
+            color: var(--color-accent-warm);
+            border-color: var(--color-accent-warm);
+        }
+
+        /* ====== FOOTER ====== */
+        .footer {
+            background: var(--color-primary-dark);
+            padding: 36px 24px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        @media (min-width: 480px) {
+            .footer { padding: 44px 32px; }
+        }
+
+        @media (min-width: 720px) {
+            .footer { border-radius: 0 0 var(--radius-xl) var(--radius-xl); }
+        }
+
+        .footer::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 3px;
+            background: var(--gradient-accent);
+        }
+
+        .footer-cta-title {
+            font-family: var(--font-serif);
+            font-size: 1.375rem;
+            color: #FAFAF7;
+            margin-bottom: 8px;
+        }
+
+        .footer-cta-subtitle {
+            font-family: var(--font-sans);
+            font-size: 0.875rem;
+            color: rgba(250, 250, 247, 0.45);
+            margin-bottom: 24px;
+            line-height: 1.4;
+        }
+
+        .footer-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 28px;
+        }
+
+        .btn {
+            display: inline-block;
+            font-family: var(--font-sans);
+            font-size: 0.8125rem;
+            font-weight: 600;
+            letter-spacing: 0.02em;
+            padding: 12px 24px;
+            border-radius: 6px;
+            text-decoration: none;
+            transition: background var(--transition-base), transform var(--transition-fast);
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn:hover { transform: translateY(-1px); }
+
+        .btn--primary {
+            background: var(--color-accent-warm);
+            color: #FFFFFF;
+        }
+
+        .btn--primary:hover { background: var(--color-accent-warm-hover); }
+
+        .btn--ghost {
+            background: transparent;
+            color: rgba(250, 250, 247, 0.6);
+            border: 1px solid rgba(250, 250, 247, 0.15);
+        }
+
+        .btn--ghost:hover {
+            background: rgba(250, 250, 247, 0.05);
+            color: #FAFAF7;
+            border-color: rgba(250, 250, 247, 0.3);
+        }
+
+        .footer-divider {
+            height: 1px;
+            background: rgba(250, 250, 247, 0.06);
+            margin-bottom: 20px;
+        }
+
+        .footer-fine-print {
+            font-family: var(--font-sans);
+            font-size: 0.6875rem;
+            color: rgba(250, 250, 247, 0.25);
+            line-height: 1.6;
+        }
+
+        .footer-fine-print a {
+            color: rgba(250, 250, 247, 0.35);
+            text-decoration: none;
+        }
+
+        .footer-fine-print a:hover { color: rgba(250, 250, 247, 0.6); }
+
+        /* ====== UTILITY ====== */
+        .mt-sm { margin-top: var(--space-sm); }
+        .mt-md { margin-top: var(--space-md); }
+        .mt-lg { margin-top: var(--space-lg); }
+        .mb-md { margin-bottom: var(--space-md); }
+        .mb-lg { margin-bottom: var(--space-lg); }
+    </style>
+</head>
+<body>
+
+<div class="newsletter">
+
+    <!-- ====== MASTHEAD ====== -->
+    <header class="masthead">
+        <div class="masthead-top">
+            <span class="masthead-brand">Commissioned by Mike Hartman</span>
+            <div class="masthead-meta">
+                <span class="masthead-date">Mar 18, 2026</span>
+                <span class="masthead-vol">Vol. 02</span>
+            </div>
+        </div>
+        <div class="masthead-content">
+            <h1 class="masthead-title">AI in TA: Daily Digest</h1>
+            <p class="masthead-subtitle">Talent Intelligence for CPG Leaders &amp; Recruiters</p>
+        </div>
+        <div class="masthead-accent"></div>
+    </header>
+
+    <div class="newsletter-body">
+
+        <!-- Edition Bar -->
+        <div class="edition-bar">
+            <div class="edition-bar-left">
+                <span class="edition-tag edition-tag--cpg">CPG Edition</span>
+                <span class="edition-tag edition-tag--read">4 min read</span>
+            </div>
+        </div>
+
+        <!-- ====== SECTION 1: THE SIGNAL ====== -->
+        <section class="section">
+            <div class="section-header">
+                <div class="section-eyebrow">
+                    <span class="section-eyebrow-icon">&#x1F4E1;</span>
+                    <span class="section-eyebrow-text">The Signal</span>
+                    <span class="section-eyebrow-line"></span>
+                </div>
+                <h2 class="section-title">The 17% Problem</h2>
+            </div>
+
+            <div class="signal-text">
+                <p>Here's a number that should keep every CPG talent leader up at night: <span class="signal-highlight"><strong>only 17% of HR organizations</strong></span> report their AI implementation is "highly successful." That's from SHRM's latest research, published just last week. Meanwhile, AI recruiting platforms are scaling at breakneck speed &mdash; ManpowerGroup just went global with AI-powered interviewing, iCIMS rebranded its entire identity around AI, and a startup called Alex just closed $20M to build autonomous recruiting agents already used by 100+ Fortune 500 companies.</p>
+                <p>The gap between what the technology <em>can</em> do and what most organizations <em>are</em> doing with it is the defining tension in TA right now. And in CPG &mdash; where restructuring is reshaping every corporate function &mdash; the cost of being in the 83% is accelerating. This edition maps the landscape.</p>
+            </div>
+
+            <div class="toc">
+                <div class="toc-label">In This Edition</div>
+                <div class="toc-items">
+                    Intelligence Brief &middot; Disruption Watch &middot; By the Numbers &middot; AI in Practice: Alex AI &middot; The Prompt &middot; What's Ahead &middot; The Closer
+                </div>
+            </div>
+        </section>
+
+        <hr class="section-divider">
+
+        <!-- ====== SECTION 2: INTELLIGENCE BRIEF ====== -->
+        <section class="section">
+            <div class="section-header">
+                <div class="section-eyebrow">
+                    <span class="section-eyebrow-icon">&#x1F4CB;</span>
+                    <span class="section-eyebrow-text">Intelligence Brief</span>
+                    <span class="section-eyebrow-line"></span>
+                </div>
+                <h2 class="section-title">What's Moving in TA</h2>
+                <p class="section-subtitle">Top stories from the past 14 days, analyzed for CPG talent leaders.</p>
+            </div>
+
+            <!-- Story 1 -->
+            <article class="news-card">
+                <div class="news-card-meta">
+                    <span class="tag tag--source">PRNewswire</span>
+                    <span class="tag tag--category">AI Interviewing</span>
+                    <span class="tag tag--date">Mar 3</span>
+                </div>
+                <h3 class="news-card-headline">ManpowerGroup Partners with Hubert for Global AI-Powered Interviewing</h3>
+                <p class="news-card-summary">The world's third-largest staffing firm is deploying AI-driven structured interviews globally under a "Humans First, Digital Always" framework. Early data shows 60%+ of candidates choose to interview outside traditional office hours, and the platform is designed to reduce screening bias while accelerating time-to-shortlist.</p>
+                <div class="news-card-insight">
+                    <strong>Why It Matters:</strong> When staffing giants embed AI interviewing as default infrastructure, it resets candidate expectations. CPG TA teams competing for the same talent pools will face candidates who now expect instant, asynchronous screening. If your process still starts with a phone tag scheduling dance, you're already behind.
+                </div>
+            </article>
+
+            <!-- Story 2 -->
+            <article class="news-card">
+                <div class="news-card-meta">
+                    <span class="tag tag--source">iCIMS</span>
+                    <span class="tag tag--category">Platform Evolution</span>
+                    <span class="tag tag--date">Mar 4</span>
+                </div>
+                <h3 class="news-card-headline">iCIMS Rebrands Around AI, Launches Coalesce AI Platform</h3>
+                <p class="news-card-summary">One of recruiting's most established platforms has repositioned its entire brand identity around responsible AI. The new "Coalesce AI" suite focuses on trusted, governed AI capabilities. Their March workforce report highlights a stark reality: frontline-heavy sectors face 70&ndash;80% annual turnover, and over half of all candidates abandon applications before completion.</p>
+                <div class="news-card-insight">
+                    <strong>Why It Matters:</strong> For CPG companies with large frontline workforces (manufacturing, distribution, retail), the 50%+ application abandonment rate is a direct pipeline leak. iCIMS's rebrand signals that enterprise ATS platforms are making AI the default, not an add-on. Expect your vendor to push AI features aggressively in 2026 renewals.
+                </div>
+            </article>
+
+            <!-- Story 3 -->
+            <article class="news-card">
+                <div class="news-card-meta">
+                    <span class="tag tag--source">Conference Board</span>
+                    <span class="tag tag--new">New Report</span>
+                    <span class="tag tag--date">Mar 17</span>
+                </div>
+                <h3 class="news-card-headline">CTO and CHRO Roles Surge to Top Executive Pay Tier</h3>
+                <p class="news-card-summary">New executive order data from The Conference Board reveals CTO appointments grew 61% and CHRO appointments grew 55% between 2021 and 2025. Both roles have moved from support functions to enterprise-critical positions, driven by the AI boom and the talent war. In a striking gender-pay finding, women CMOs now earn 39% more than their male counterparts.</p>
+                <div class="news-card-insight">
+                    <strong>Why It Matters:</strong> The CHRO's seat at the table is now permanent. For CPG recruiters filling C-suite and VP-level roles, this means TA leaders with demonstrated AI fluency and enterprise risk experience are commanding premium compensation. Update your target candidate profiles accordingly.
+                </div>
+            </article>
+
+            <!-- Story 4 -->
+            <article class="news-card">
+                <div class="news-card-meta">
+                    <span class="tag tag--source">Unilever</span>
+                    <span class="tag tag--category">CPG + AI Strategy</span>
+                    <span class="tag tag--date">Feb 23</span>
+                </div>
+                <h3 class="news-card-headline">Unilever Partners with Google Cloud to Reshape for the Age of AI</h3>
+                <p class="news-card-summary">The consumer goods giant announced a strategic partnership with Google Cloud to accelerate AI-driven decision-making across the enterprise. The initiative targets faster decisions, simpler processes, and unleashed creativity &mdash; language that signals deep operational transformation, not just pilot programs.</p>
+                <div class="news-card-insight">
+                    <strong>Why It Matters:</strong> When a top-5 global CPG company frames an AI partnership as "reshaping" the entire organization, expect ripple effects in talent strategy. Watch for new AI-focused roles at Unilever and for competitor CPGs to announce similar partnerships in the coming months. This is a pipeline signal.
+                </div>
+            </article>
+        </section>
+
+        <hr class="section-divider">
+
+        <!-- ====== SECTION 3: DISRUPTION WATCH ====== -->
+        <section class="section">
+            <div class="section-header">
+                <div class="section-eyebrow">
+                    <span class="section-eyebrow-icon">&#x26A1;</span>
+                    <span class="section-eyebrow-text">Disruption Watch</span>
+                    <span class="section-eyebrow-line"></span>
+                </div>
+                <h2 class="section-title">Workforce Signals to Monitor</h2>
+                <p class="section-subtitle">Restructuring intelligence and industry shifts with recruiter action items.</p>
+            </div>
+
+            <article class="alert-card">
+                <div class="alert-header">
+                    <div class="alert-icon">!</div>
+                    <h3 class="alert-title">CPG Digital Transformation: Real Gains, Real Risks</h3>
+                </div>
+                <div class="alert-body">
+                    <p>A March 13 industry analysis reveals that CPG companies investing in smart manufacturing are seeing <span class="alert-stat">up to 20%</span> production gains and <span class="alert-stat">15%</span> unlocked capacity. AI-assisted demand forecasting is working when data is clean. But here's the catch: <strong>65% of manufacturers cite operational risk from failed AI initiatives</strong>. The biggest bottleneck isn't the technology &mdash; it's change management and data quality.</p>
+                </div>
+                <div class="alert-action">
+                    <div class="alert-action-label">Recruiter Action</div>
+                    <div class="alert-action-text">CPG companies in the 65% failure zone will be looking for transformation talent &mdash; change management leaders, data governance specialists, and AI program managers with manufacturing context. Position yourself as a source for these hybrid profiles.</div>
+                </div>
+            </article>
+
+            <article class="alert-card">
+                <div class="alert-header">
+                    <div class="alert-icon">!</div>
+                    <h3 class="alert-title">Agentic AI Goes to Production at Scale</h3>
+                </div>
+                <div class="alert-body">
+                    <p>Two signals converged this week: IAMPHENOM 2026 (March 10&ndash;12, Philadelphia) showcased <span class="alert-stat">75+</span> HR agent use cases moving from pilot to production, including voice screening agents, candidate fraud detection, and autonomous sourcing. Meanwhile, Alex AI confirmed <span class="alert-stat">$20M</span> in funding with <span class="alert-stat">100+</span> Fortune 500 companies deploying 20+ autonomous recruiting workflows.</p>
+                </div>
+                <div class="alert-action">
+                    <div class="alert-action-label">Recruiter Action</div>
+                    <div class="alert-action-text">The "pilot phase" narrative is over for AI in recruiting. If your CPG clients are still running pilots, help them understand that competitors are in production. The sourcing and screening functions that AI agents handle are the same ones that justify TA headcount &mdash; adapt your value proposition to complement, not compete with, these agents.</div>
+                </div>
+            </article>
+        </section>
+
+        <hr class="section-divider">
+
+        <!-- ====== SECTION 4: BY THE NUMBERS ====== -->
+        <section class="section">
+            <div class="section-header">
+                <div class="section-eyebrow">
+                    <span class="section-eyebrow-icon">&#x1F4CA;</span>
+                    <span class="section-eyebrow-text">By the Numbers</span>
+                    <span class="section-eyebrow-line"></span>
+                </div>
+                <h2 class="section-title">This Edition's Key Data</h2>
+            </div>
+
+            <div class="stats-grid mb-md">
+                <div class="stat-block">
+                    <div class="stat-number">17%</div>
+                    <div class="stat-label">HR orgs reporting "highly successful" AI implementation</div>
+                    <div class="stat-source">SHRM, Mar 2026</div>
+                </div>
+                <div class="stat-block">
+                    <div class="stat-number">61%</div>
+                    <div class="stat-label">Growth in CTO new executive orders (2021&ndash;2025)</div>
+                    <div class="stat-source">Conference Board</div>
+                </div>
+                <div class="stat-block">
+                    <div class="stat-number">72%</div>
+                    <div class="stat-label">Employers reporting difficulty finding skilled talent</div>
+                    <div class="stat-source">ManpowerGroup</div>
+                </div>
+                <div class="stat-block">
+                    <div class="stat-number">60%+</div>
+                    <div class="stat-label">Candidates who interview outside office hours via AI</div>
+                    <div class="stat-source">ManpowerGroup / Hubert</div>
+                </div>
+                <div class="stat-block">
+                    <div class="stat-number">$20M</div>
+                    <div class="stat-label">Funding raised by Alex AI for autonomous recruiting agents</div>
+                    <div class="stat-source">StaffingHub</div>
+                </div>
+                <div class="stat-block">
+                    <div class="stat-number">75+</div>
+                    <div class="stat-label">HR agent use cases showcased at IAMPHENOM 2026</div>
+                    <div class="stat-source">Phenom</div>
+                </div>
+            </div>
+        </section>
+
+        <hr class="section-divider">
+
+        <!-- ====== SECTION 5: AI IN PRACTICE ====== -->
+        <section class="section">
+            <div class="section-header">
+                <div class="section-eyebrow">
+                    <span class="section-eyebrow-icon">&#x1F9E0;</span>
+                    <span class="section-eyebrow-text">AI in Practice</span>
+                    <span class="section-eyebrow-line"></span>
+                </div>
+                <h2 class="section-title">Tool Spotlight: Alex AI</h2>
+                <p class="section-subtitle">A rising autonomous recruiting platform redefining what AI agents can do in TA.</p>
+            </div>
+
+            <div class="practice-card">
+                <div class="practice-card-header">
+                    <div class="practice-card-type">Tool Spotlight &mdash; This Edition</div>
+                    <h3 class="practice-card-title">Alex AI: Autonomous Recruiting Agents for Enterprise</h3>
+                </div>
+                <div class="practice-card-body">
+                    <p>Founded less than two years ago, Alex has moved quickly from concept to enterprise scale. The platform deploys <strong>AI agents for video and phone interviews, resume screening, fraud detection, and onboarding</strong> &mdash; not as assistants to recruiters, but as autonomous workflows that run end-to-end.</p>
+
+                    <div class="practice-mini-stats">
+                        <div class="practice-mini-stat">
+                            <div class="practice-mini-stat-number">$20M</div>
+                            <div class="practice-mini-stat-label">Total funding ($17M Series A led by Peak XV Partners)</div>
+                        </div>
+                        <div class="practice-mini-stat">
+                            <div class="practice-mini-stat-number">100+</div>
+                            <div class="practice-mini-stat-label">Fortune 500 companies on the platform</div>
+                        </div>
+                        <div class="practice-mini-stat">
+                            <div class="practice-mini-stat-number">20+</div>
+                            <div class="practice-mini-stat-label">Autonomous workflows deployed</div>
+                        </div>
+                        <div class="practice-mini-stat">
+                            <div class="practice-mini-stat-number">&lt;2 yrs</div>
+                            <div class="practice-mini-stat-label">From founding to Fortune 500 adoption</div>
+                        </div>
+                    </div>
+
+                    <p><strong>What makes Alex different:</strong> While most AI recruiting tools augment a recruiter's workflow (better sourcing, smarter screening), Alex's agents are designed to <strong>replace entire workflow segments</strong>. The platform handles the interview, evaluates the candidate, flags fraud, and initiates onboarding &mdash; without a human in the loop until the hiring decision.</p>
+
+                    <p><strong>CPG relevance:</strong> For high-volume manufacturing, distribution, and retail roles where CPG companies face 70&ndash;80% turnover, autonomous screening agents offer a direct path to reducing cost-per-hire while maintaining screening quality. The key question for CPG TA leaders isn't whether to adopt these tools, but how to integrate them with existing ATS infrastructure and union/compliance requirements.</p>
+
+                    <div class="practice-callout">
+                        <div class="practice-callout-label">Evaluation Checklist for CPG TA Leaders</div>
+                        <div class="practice-callout-text">Before piloting autonomous recruiting agents, assess: (1) ATS integration compatibility, (2) compliance with EEOC and local hiring regulations, (3) union agreement implications, (4) candidate experience alignment with employer brand, and (5) data governance for AI-generated candidate assessments.</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <hr class="section-divider">
+
+        <!-- ====== SECTION 6: THE PROMPT ====== -->
+        <section class="section">
+            <div class="section-header">
+                <div class="section-eyebrow">
+                    <span class="section-eyebrow-icon">&#x1F916;</span>
+                    <span class="section-eyebrow-text">The Prompt</span>
+                    <span class="section-eyebrow-line"></span>
+                </div>
+            </div>
+
+            <div class="prompt-section">
+                <div class="prompt-header">
+                    <span class="prompt-label">AI Hack of the Day</span>
+                    <span class="prompt-copy-hint">Copy &amp; paste into Claude, ChatGPT, or Gemini</span>
+                </div>
+                <h3 class="prompt-title">The AI Readiness Assessment Prompt</h3>
+
+                <div class="prompt-block">
+                    <div class="prompt-block-label">Prompt</div>
+                    <div class="prompt-text">You are an expert talent acquisition strategist specializing in AI transformation within CPG companies.
+
+I'm going to share a company's recent press release, earnings call transcript, or annual report excerpt. Based on this information, please provide:
+
+1. <span class="highlight">AI MATURITY ASSESSMENT</span> — Rate the company's AI adoption maturity on a 1-5 scale across: talent acquisition, workforce planning, operations, and leadership commitment. Explain each rating.
+
+2. <span class="highlight">TALENT ACQUISITION IMPACT MAP</span> — Identify every implied hiring need, role elimination, and internal mobility opportunity the AI strategy creates. Be specific about function and seniority.
+
+3. <span class="highlight">CANDIDATE PIPELINE SIGNALS</span> — Based on the company's AI trajectory, what talent profiles will they need in 6, 12, and 18 months? Include both technical and leadership roles.
+
+4. <span class="highlight">COMPETITIVE SOURCING ANGLES</span> — Suggest 3 LinkedIn Boolean search strings to find candidates displaced by or experienced with similar transformations at competitor companies.
+
+5. <span class="highlight">OUTREACH TEMPLATE</span> — Draft a personalized outreach message (under 100 words) I can use to approach a senior leader at this company about an AI-adjacent TA role.
+
+Format as structured sections I can use immediately as a sourcing brief.
+
+[PASTE COMPANY CONTENT HERE]</div>
+                </div>
+
+                <div class="prompt-tip">
+                    <div class="prompt-tip-text"><strong>Pro tip:</strong> Use this with the Unilever/Google Cloud announcement or any CPG restructuring press release from this edition. The 18-month pipeline forecast is especially valuable for proactive sourcing in a market where AI roles are being created faster than they're being posted.</div>
+                </div>
+            </div>
+        </section>
+
+        <hr class="section-divider">
+
+        <!-- ====== SECTION 7: WHAT'S AHEAD ====== -->
+        <section class="section">
+            <div class="section-header">
+                <div class="section-eyebrow">
+                    <span class="section-eyebrow-icon">&#x1F4C5;</span>
+                    <span class="section-eyebrow-text">What's Ahead</span>
+                    <span class="section-eyebrow-line"></span>
+                </div>
+                <h2 class="section-title">Mark Your Calendar</h2>
+                <p class="section-subtitle">Key events and deadlines for CPG talent leaders.</p>
+            </div>
+
+            <article class="event-card">
+                <div class="event-date-block">
+                    <div class="event-date-month">Mar</div>
+                    <div class="event-date-day">17</div>
+                </div>
+                <div class="event-details">
+                    <h4 class="event-title">UNLEASH America 2026</h4>
+                    <p class="event-location">Caesars Forum, Las Vegas &middot; Mar 17&ndash;19 &middot; In-Person</p>
+                    <div class="event-tags">
+                        <span class="event-tag event-tag--live">Happening Now</span>
+                        <span class="event-tag">Future of Work</span>
+                        <span class="event-tag">AI + Innovation</span>
+                    </div>
+                </div>
+            </article>
+
+            <article class="event-card">
+                <div class="event-date-block">
+                    <div class="event-date-month">Mar</div>
+                    <div class="event-date-day">23</div>
+                </div>
+                <div class="event-details">
+                    <h4 class="event-title">Transform 2026</h4>
+                    <p class="event-location">Wynn Las Vegas &middot; Mar 23&ndash;25 &middot; In-Person</p>
+                    <div class="event-tags">
+                        <span class="event-tag">Strategic HR</span>
+                        <span class="event-tag">Agentic AI</span>
+                    </div>
+                </div>
+            </article>
+
+            <article class="event-card">
+                <div class="event-date-block">
+                    <div class="event-date-month">Mar</div>
+                    <div class="event-date-day">30</div>
+                </div>
+                <div class="event-details">
+                    <h4 class="event-title">i4cp Next Practices Now Conference</h4>
+                    <p class="event-location">Scottsdale, AZ &middot; Mar 30&ndash;Apr 2 &middot; In-Person</p>
+                    <div class="event-tags">
+                        <span class="event-tag">Vendor-Free</span>
+                        <span class="event-tag">AI Strategy</span>
+                    </div>
+                </div>
+            </article>
+
+            <article class="event-card">
+                <div class="event-date-block">
+                    <div class="event-date-month">Apr</div>
+                    <div class="event-date-day">19</div>
+                </div>
+                <div class="event-details">
+                    <h4 class="event-title">SHRM Talent 2026</h4>
+                    <p class="event-location">Gaylord Texan, Dallas &middot; Apr 19&ndash;22 &middot; In-Person</p>
+                    <div class="event-tags">
+                        <span class="event-tag">Skills-Based Hiring</span>
+                        <span class="event-tag">Keurig Dr Pepper CHRO Speaking</span>
+                    </div>
+                </div>
+            </article>
+        </section>
+
+        <hr class="section-divider">
+
+        <!-- ====== SECTION 8: THE CLOSER ====== -->
+        <section class="section">
+            <div class="section-header">
+                <div class="section-eyebrow">
+                    <span class="section-eyebrow-icon">&#x1F3AF;</span>
+                    <span class="section-eyebrow-text">The Closer</span>
+                    <span class="section-eyebrow-line"></span>
+                </div>
+            </div>
+
+            <div class="closer">
+                <div class="closer-label">This Week's Challenge</div>
+                <div class="closer-text">
+                    <p>That 17% success number from SHRM isn't a technology problem &mdash; it's a change management problem. The companies in that 17% didn't buy better software. They <strong>invested in data quality, executive sponsorship, and realistic timelines</strong>. The other 83% bought the same tools and expected magic.</p>
+                    <p><strong>Your challenge this week:</strong> Pick one AI tool your team already has access to. Don't add a new one. Instead, spend 30 minutes mapping the data quality of whatever feeds it. If the data is messy, fix that first. That's the 17% move.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ====== SOURCES ====== -->
+        <div class="sources">
+            <div class="sources-label">Sources &amp; Verified Links</div>
+            <div class="sources-list">
+                <a href="#">PRNewswire &mdash; ManpowerGroup/Hubert Partnership</a> &middot;
+                <a href="#">iCIMS &mdash; Brand Relaunch &amp; Coalesce AI</a> &middot;
+                <a href="#">Conference Board &mdash; Executive Pay Report</a> &middot;
+                <a href="#">Unilever &mdash; Google Cloud Partnership</a> &middot;
+                <a href="#">Food Industry Executive &mdash; CPG Supply Chain Report</a> &middot;
+                <a href="#">StaffingHub &mdash; Alex AI Funding</a> &middot;
+                <a href="#">SHRM &mdash; AI+HI Project 2026</a> &middot;
+                <a href="#">Phenom &mdash; IAMPHENOM 2026 Recap</a>
+            </div>
+        </div>
+
+    </div><!-- end newsletter-body -->
+
+    <!-- ====== FOOTER ====== -->
+    <footer class="footer">
+        <div class="footer-cta-title">Shape the Next Edition</div>
+        <p class="footer-cta-subtitle">Share a win, flag a story, or tell us what you want covered next.</p>
+        <div class="footer-buttons">
+            <a href="#" class="btn btn--primary">Send Feedback</a>
+            <a href="#" class="btn btn--ghost">Submit a Story</a>
+        </div>
+        <div class="footer-divider"></div>
+        <div class="footer-fine-print">
+            <strong>AI in TA: Daily Digest</strong> &middot; Commissioned by Mike Hartman<br>
+            Published March 18, 2026 &middot; All content verified at time of publication &middot; CPG Edition Vol. 02<br>
+            Content is for informational purposes. Always verify details before outreach. <a href="#">Unsubscribe</a>
+        </div>
+    </footer>
+
+</div><!-- end newsletter -->
+
+</body>
+</html>
